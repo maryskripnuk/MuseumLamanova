@@ -4,7 +4,7 @@ import { MobileNavigation } from './MobileNavigation';
 export function SiteHeader({ active }: { active?: string }) {
   return <header className="masthead" id="top">
     <Link className="brand" href="/" aria-label="Музей Ламановой — главная">
-      <img className="brand-mark" src="/index.old-reference_files/museum-logo-portrait.png" alt="" />
+      <img className="brand-mark" src="/assets/museum-logo-portrait.png" alt="" />
       <span className="brand-name">Музей моды и портновского искусства им. Н. П. Ламановой</span>
     </Link>
     <nav className="main-nav" aria-label="Основная навигация">

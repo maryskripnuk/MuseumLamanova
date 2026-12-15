@@ -19,9 +19,9 @@ function eventForItem(item:Item){
 const nextDate=(dates:string[])=>dates.find(date=>new Date(date)>=new Date());
 const displayDate=(value:string)=>new Intl.DateTimeFormat('ru-RU',{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Moscow'}).format(new Date(value));
 
-export function RecordDetail({id,backHref='/archive'}:{id:string;backHref?:string}){
+export function RecordDetail({id,initialItem,backHref='/archive'}:{id:string;initialItem?:Item;backHref?:string}){
   const {data=[]}=useSWR<Item[]>('/api/records',{fallbackData:recordsData as unknown as Item[]});
-  const item=data.find(r=>r.id===id);
+  const item=data.find(r=>r.id===id)||initialItem;
   const [index,setIndex]=useState(-1);
   const [copied,setCopied]=useState(false);
   const [archiveHref,setArchiveHref]=useState(backHref);
