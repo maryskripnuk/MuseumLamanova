@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+const html = fs.readFileSync('public/index.old-reference.html', 'utf8');
+const match = html.match(/<main id="app">([\s\S]*?)<\/main>/);
+if (!match) throw new Error('Home main not found');
+let main = match[1];
+main = main.replaceAll('Музей моды, Сергиевская, 8', '').replaceAll('ДЕКАРТ, Большая Покровская, 18', '');
+main = main.replaceAll('>Подробнее <span aria-hidden="true">↗</span></a>', '>Записаться <span aria-hidden="true">↗</span></a>');
+main = main.replace(/<div class="event-preview"[^>]*>[\s\S]*?<\/div>/, '');
+fs.writeFileSync('data/home.html', main, 'utf8');
+const css = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((item) => item[1]).join('\n');
+fs.writeFileSync('data/home-css.json', JSON.stringify(css), 'utf8');

@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source = fs.readFileSync('public/archive.js', 'utf8');
+const facetsStart = source.indexOf('const facets=');
+const detailsStart = source.indexOf('const objectDetails =');
+const accentsStart = source.indexOf('const catalogAccents =');
+if ([facetsStart, detailsStart, accentsStart].some((index) => index < 0)) throw new Error('Не найдены блоки данных в archive.js');
+const dataCode = `${source.slice(0, facetsStart)}\n${source.slice(detailsStart, accentsStart)}\nfor (const record of records) Object.assign(record, objectDetails[record.id]); result = records;`;
+const context = { result: null };
+vm.runInNewContext(dataCode, context);
+fs.mkdirSync('data', { recursive: true });
+fs.writeFileSync('data/records.json', JSON.stringify(context.result, null, 2) + '\n', 'utf8');
+console.log(`Экспортировано записей: ${context.result.length}`);
