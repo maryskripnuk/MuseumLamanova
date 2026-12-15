@@ -1,0 +1,39 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local standalone upload package
+museum-v1/
+hosting-ready/
+.chrome-profile/
+.chrome-profile-source/
+server.log
+source-home.png
+react-home.png
+
+# Old static prototype pages and scripts; the Next.js app uses app/ routes
+public/archive.html
+public/events.html
+public/museum.html
+public/index.old-reference.html
+public/index.old-reference_files/
+public/archive.js
+public/events.js
+public/museum.js
+public/card-actions.css
+public/card-actions.js
+public/museum.css
+public/thread-cursor.css
+public/DESIGN.md
+
+# Local-only secrets
+.env*
+!.env.example
+
+data/home.html
+public/archive.html
